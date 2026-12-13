@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FARHAN ESSENCE | Premium Perfumes by Farhan</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#0f0f0f;color:#fff}
+  header{display:flex;justify-content:space-between;align-items:center;padding:18px 8%;background:#000;position:sticky;top:0;z-index:10}
+  header h1{font-size:23px;letter-spacing:2px} header h1 span{color:#d4af37}
+  nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:14px}
+  .hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:55px 8%;background:linear-gradient(90deg,#000,#1a1505)}
+  .hero-text{max-width:540px} .hero-text small{color:#d4af37;letter-spacing:3px}
+  .hero-text h2{font-size:50px;line-height:1.1;margin:15px 0} .hero-text p{color:#ccc;line-height:1.7}
+  .btn{display:inline-block;background:#d4af37;color:#000;padding:13px 28px;border-radius:30px;text-decoration:none;font-weight:700;margin-top:18px;border:none;cursor:pointer}
+  .hero img{width:380px;max-width:100%;border-radius:20px}
+  .section{padding:50px 8%} .section h3{text-align:center;font-size:32px}
+  .section p.sub{text-align:center;color:#aaa;margin:8px 0 30px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{background:#1c1c1c;border-radius:18px;padding:18px;text-align:center;border:1px solid #2a2a2a}
+  .card img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+  .card h4{margin:13px 0 5px;font-size:18px} .card span{color:#aaa;font-size:13px}
+  .price{color:#d4af37;font-size:19px;font-weight:800;margin:10px 0}
+  .card button{width:100%;background:#fff;color:#000;padding:11px;border:none;border-radius:10px;font-weight:700;cursor:pointer}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:100;overflow-y:auto;padding:20px}
+  .modal-box{max-width:600px;margin:30px auto;background:#fff;color:#000;padding:25px;border-radius:18px;position:relative}
+  .close{position:absolute;right:18px;top:12px;font-size:26px;cursor:pointer;border:none;background:none}
+  label{font-size:13px;font-weight:700;display:block;margin-top:14px}
+  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px;font-size:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .submit{width:100%;background:#25D366;color:#fff;padding:15px;border:none;border-radius:12px;font-weight:800;margin-top:20px;cursor:pointer;font-size:16px}
+  .success{display:none;background:#e8ffeF;border:1px solid #25D366;padding:15px;border-radius:12px;margin-top:15px;text-align:center;color:#000}
+  footer{text-align:center;padding:25px;color:#888;font-size:13px;background:#000}
+  @media(max-width:600px){.row{grid-template-columns:1fr}.hero-text h2{font-size:38px}}
+</style>
+</head>
+<body>
+
+<header><h1>FARHAN <span>ESSENCE</span></h1><nav><a href="#shop">Shop</a><a href="#" onclick="openForm('');return false;">Order Now</a></nav></header>
+
+<section class="hero">
+  <div class="hero-text">
+    <small>BY FARHAN • PREMIUM PERFUMES • PAKISTAN</small>
+    <h2>Smell Like<br>A King.</h2>
+    <p>12+ Premium Perfumes. Long Lasting, Original, Cash on Delivery All Over Pakistan.</p>
+    <button class="btn" onclick="openForm('')">Shop Now →</button>
+    <p style="margin-top:12px;font-size:13px">⭐ 4.9 Rating | 2000+ Happy Customers | 📱 WhatsApp: 03105350195</p>
+  </div>
+  <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=800">
+</section>
+
+<section class="section" id="shop">
+  <h3>Farhan's Full Collection - 12 Perfumes</h3>
+  <p class="sub">Click Order Now, the Order Form will open</p>
+  <div class="grid" id="products"></div>
+</section>
+
+<div class="modal" id="orderModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeForm()">×</button>
+    <h2 style="text-align:center">📝 Order Form</h2>
+    <p style="text-align:center;color:#666;font-size:13px;margin-top:5px">Fill your details, your order will go to Farhan on WhatsApp - 03105350195</p>
+    <form id="orderForm">
+      <label>Full Name *</label><input id="fName" placeholder="Example: Ahmed Khan" required>
+      <div class="row">
+        <div><label>WhatsApp / Mobile Number *</label><input id="fPhone" placeholder="03XX-XXXXXXX" required></div>
+        <div><label>City *</label><input id="fCity" placeholder="Karachi / Lahore" required></div>
+      </div>
+      <label>Complete Delivery Address *</label><textarea id="fAddress" rows="3" placeholder="House No, Street, Area, City" required></textarea>
+      <div class="row">
+        <div><label>Select Perfume *</label>
+          <select id="fPerfume">
+            <option>Farhan Oud Royale - Rs. 2,499</option><option>Farhan Rose - Rs. 2,299</option><option>Farhan Amber Night - Rs. 2,799</option><option>Farhan Fresh Aqua - Rs. 1,999</option><option>Farhan White Musk - Rs. 2,199</option><option>Farhan Luxury Gold - Rs. 3,499</option><option>Farhan Black Oud - Rs. 2,899</option><option>Farhan Cool Water - Rs. 1,899</option><option>Farhan Jasmine Bloom - Rs. 2,399</option><option>Farhan Royal Musk - Rs. 2,699</option><option>Farhan Ocean Breeze - Rs. 2,099</option><option>Farhan Arabian Nights - Rs. 3,199</option>
+          </select></div>
+        <div><label>Quantity</label><select id="fQty"><option>1 Bottle</option><option>2 Bottles</option><option>3 Bottles</option><option>4 Bottles</option><option>5 Bottles</option></select></div>
+      </div>
+      <label>Where To Deliver? *</label><select id="fDelivery"><option>Home Delivery</option><option>Office Delivery</option><option>Shop / Pickup Point</option><option>TCS / Courier - Other City</option></select>
+      <label>Delivery Speed</label><select id="fSpeed"><option>Normal Delivery (2-4 Days) - FREE</option><option>Fast Delivery (1-2 Days) - Rs. 300</option><option>Same Day - Karachi Only - Rs. 500</option></select>
+      <label>Payment Method *</label><select id="fPayment"><option>Cash on Delivery (COD)</option><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option></select>
+      <label>Any Special Note?</label><textarea id="fNote" rows="2" placeholder="Example: Gift packing please..."></textarea>
+      <button class="submit" type="submit">✅ Confirm Order - Send To Farhan On WhatsApp</button>
+      <div class="success" id="successBox">✅ Your Order is Ready! WhatsApp is opening... Please press SEND in WhatsApp to send your order to Farhan (03105350195).</div>
+    </form>
+  </div>
+</div>
+
+<footer>© 2026 Farhan Essence • Owner: Farhan • WhatsApp: 03105350195</footer>
+
+<script>
+const products=[
+ ["Farhan Oud Royale","For Men • Oud & Musk","2,499","3,999","https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"],
+ ["Farhan Rose","For Women • Rose & Vanilla","2,299","3,499","https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"],
+ ["Farhan Amber Night","Unisex • Amber & Sandalwood","2,799","4,299","https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=600"],
+ ["Farhan Fresh Aqua","For Men • Fresh & Citrus","1,999","2,999","https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600"],
+ ["Farhan White Musk","Unisex • Soft Musk","2,199","3,299","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5nSxU9f4ytFLtpSh92Zgwv7aAWKHJHr3bL4Dr0rNHRQ&s"],
+ ["Farhan Luxury Gold","Premium • Gold Edition","3,499","5,499","https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?w=600"],
+ ["Farhan Black Oud","For Men • Dark Oud","2,899","4,199","https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600"],
+ ["Farhan Cool Water","For Men • Cool & Fresh","1,899","2,799","https://images.unsplash.com/photo-1619994403073-2cec844b8e63?w=600"],
+ ["Farhan Jasmine Bloom","For Women • Jasmine","2,399","3,599","https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600"],
+ ["Farhan Royal Musk","Unisex • Royal Musk","2,699","3,999","https://arfragrances.pk/cdn/shop/files/WhatsApp_Image_2025-06-20_at_18.27.18.jpg?v=1757511113&width=1445"],
+ ["Farhan Ocean Breeze","Unisex • Ocean Fresh","2,099","3,199","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9tjIiLYuYBQfSYxLdTBgZnrS5vR4PnKrqjb9TB0iK49H808_YsdSoh4AM&s=10"],
+ ["Farhan Arabian Nights","Premium • Arabian Oud","3,199","4,999","https://images.unsplash.com/photo-1610461888750-10bfc601b874?w=600"],
+];
+document.getElementById('products').innerHTML = products.map(p=>`
+  <div class="card"><img src="${p[4]}"><h4>${p[0]}</h4><span>${p[1]}</span><div class="price">Rs. ${p[2]} <s style="color:#888;font-size:14px">Rs. ${p[3]}</s></div><button onclick="openForm('${p[0]} - Rs. ${p[2]}')">Order Now →</button></div>
+`).join('');
+
+function openForm(perfume){
+  document.getElementById('orderModal').style.display='block';
+  document.getElementById('successBox').style.display='none';
+  if(perfume) document.getElementById('fPerfume').value = perfume;
+  document.body.style.overflow='hidden';
+}
+function closeForm(){ document.getElementById('orderModal').style.display='none'; document.body.style.overflow='auto'; }
+window.onclick = function(e){ if(e.target.id=='orderModal') closeForm(); }
+
+document.getElementById('orderForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  // 1. SARA DATA COLLECT KARO
+  let name = document.getElementById('fName').value;
+  let phone = document.getElementById('fPhone').value;
+  let city = document.getElementById('fCity').value;
+  let address = document.getElementById('fAddress').value;
+  let perfume = document.getElementById('fPerfume').value;
+  let qty = document.getElementById('fQty').value;
+  let delivery = document.getElementById('fDelivery').value;
+  let speed = document.getElementById('fSpeed').value;
+  let payment = document.getElementById('fPayment').value;
+  let note = document.getElementById('fNote').value;
+
+  // 2. WHATSAPP MESSAGE BANAO - YE MESSAGE FARHAN KO JAYEGA
+  let msg = `*NEW ORDER - FARHAN ESSENCE*%0A%0A` +
+  `*Customer Details:*%0A` +
+  `Name: ${name}%0A` +
+  `Phone: ${phone}%0A` +
+  `City: ${city}%0A` +
+  `Address: ${address}%0A%0A` +
+  `*Order Details:*%0A` +
+  `Perfume: ${perfume}%0A` +
+  `Quantity: ${qty}%0A` +
+  `Delivery To: ${delivery}%0A` +
+  `Delivery Speed: ${speed}%0A` +
+  `Payment: ${payment}%0A` +
+  `Note: ${note}%0A%0A` +
+  `Please confirm my order. Thank you!`;
+
+  // 3. SUCCESS MESSAGE DIKHAO
+  document.getElementById('successBox').style.display='block';
+
+  // 4. FARHAN KE NUMBER 03105350195 PAR WHATSAPP KHOLO
+  setTimeout(function(){
+    window.open('https://wa.me/923105350195?text=' + msg, '_blank');
+  }, 800);
+});
+</script>
+</body>
+</html>
